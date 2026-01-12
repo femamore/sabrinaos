@@ -23,4 +23,6 @@ struct idtr {
 
 typedef struct idtr idtr_t;
 
+void init_idt(void);
+
 #endif

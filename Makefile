@@ -24,7 +24,7 @@ all: $(BUILD_DIR)/sabrinaOS.bin
 # Linker Rule
 # $^ = All dependencies (boot.o and kernel.o)
 # $@ = The target file (sabrinaOS.bin)
-$(BUILD_DIR)/sabrinaOS.bin: $(BUILD_DIR)/boot.o $(BUILD_DIR)/kernel.o $(BUILD_DIR)/gdt.o $(BUILD_DIR)/gdt_flush.o
+$(BUILD_DIR)/sabrinaOS.bin: $(BUILD_DIR)/boot.o $(BUILD_DIR)/kernel.o $(BUILD_DIR)/gdt.o $(BUILD_DIR)/gdt_flush.o $(BUILD_DIR)/idt.o $(BUILD_DIR)/idt_flush.o
 	$(LD) $(LDFLAGS) -o $@ $^
 
 # Assembly Rule
@@ -41,6 +41,16 @@ $(BUILD_DIR)/gdt.o: $(SRC_DIR)/kernel/gdt.c
 
 # Rule for GDT Assembly file
 $(BUILD_DIR)/gdt_flush.o: $(SRC_DIR)/kernel/gdt_flush.s
+	@mkdir -p $(BUILD_DIR)
+	$(AS) $(ASFLAGS) $< -o $@
+
+# Rule for IDT C file
+$(BUILD_DIR)/idt.o: $(SRC_DIR)/kernel/idt.c
+	@mkdir -p $(BUILD_DIR)
+	$(CC) $(CFLAGS) $< -o $@
+
+# Rule for IDT Assembly file
+$(BUILD_DIR)/idt_flush.o: $(SRC_DIR)/kernel/idt_flush.s
 	@mkdir -p $(BUILD_DIR)
 	$(AS) $(ASFLAGS) $< -o $@
 
