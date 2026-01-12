@@ -16,6 +16,7 @@
 #include <stdint.h>
 
 #include "gdt.h"
+#include "idt.h"
 
 volatile uint16_t* vga_buffer = (uint16_t*)0xB8000;
 
@@ -31,6 +32,7 @@ uint16_t vga_entry(unsigned char uc, uint8_t color) {
 
 void kmain(void) {
     init_gdt();
+    init_idt();
 
     uint8_t color = 0;
 
@@ -55,4 +57,6 @@ void kmain(void) {
         vga_buffer[j + k] = vga_entry(status[k], VGA_COLOR_WHITE | VGA_COLOR_BLUE << 4);
         k++;
     }
+
+    // asm volatile ("int $0x3");
 }
